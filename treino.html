@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plano de Treino – 6 Meses (30–40 min)</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --panel:#111827;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --accent:#22c55e;
+      --accent-2:#38bdf8;
+      --danger:#ef4444;
+      --card:#0b1220;
+      --shadow:0 8px 20px rgba(0,0,0,.4);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% -10%, #0b1220, transparent), var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:24px 20px 8px;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(20px, 2vw + 16px, 36px);
+      letter-spacing:.4px;
+    }
+    .sub{
+      color:var(--muted);
+      margin-top:6px;
+    }
+    .wrap{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+      padding:16px;
+    }
+    @media(min-width:980px){
+      .wrap{
+        grid-template-columns: 320px 1fr;
+        gap:20px;
+      }
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border:1px solid rgba(148,163,184,.15);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel{
+      padding:16px;
+    }
+    label{display:block; font-weight:600; margin:8px 0 6px}
+    select, textarea, input[type="text"]{
+      width:100%;
+      background:#0a0f1a;
+      color:var(--text);
+      border:1px solid rgba(148,163,184,.2);
+      border-radius:12px;
+      padding:10px 12px;
+      outline:none;
+    }
+    select:focus, textarea:focus, input[type="text"]:focus{
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.2);
+    }
+    .grid{
+      display:grid;
+      gap:12px;
+    }
+    @media(min-width:760px){ .grid.cols-2{ grid-template-columns: 1fr 1fr; } }
+    @media(min-width:1120px){ .grid.cols-3{ grid-template-columns: repeat(3, 1fr); } }
+    .day{
+      padding:14px;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(34,197,94,.06), rgba(56,189,248,.06));
+      border:1px dashed rgba(148,163,184,.25);
+      position:relative;
+    }
+    .day h3{
+      margin:0 0 8px;
+      font-size:16px;
+    }
+    .muted{ color:var(--muted); font-size:12px; }
+    .exercise{
+      display:flex; align-items:start; gap:10px; padding:8px 0; border-bottom:1px dashed rgba(148,163,184,.15);
+    }
+    .exercise:last-child{ border-bottom:none; }
+    .exercise input[type="checkbox"]{ transform: scale(1.2); margin-top:3px; }
+    .exercise .name{font-weight:600}
+    .badges{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+    .badge{
+      font-size:12px; padding:4px 8px; border-radius:999px; border:1px solid rgba(148,163,184,.25); color:var(--text); background:rgba(148,163,184,.08);
+    }
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:8px 0 0;
+    }
+    button{
+      background:var(--accent);
+      color:black;
+      border:none;
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: var(--shadow);
+    }
+    button.secondary{ background:var(--accent-2); color:black; }
+    button.ghost{ background:transparent; color:var(--text); border:1px solid rgba(148,163,184,.25) }
+    button.danger{ background: var(--danger); color: white; }
+    .progress{
+      height:10px; background:#0a0f1a; border-radius:999px; overflow:hidden; border:1px solid rgba(148,163,184,.2);
+    }
+    .progress > div{
+      height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); width:0%;
+    }
+    .day-complete{
+      position:absolute; top:10px; right:10px; display:flex; align-items:center; gap:8px;
+      font-size:12px;
+    }
+    .note{
+      width:100%; min-height:64px; margin-top:8px;
+    }
+    .footer{
+      color:var(--muted); padding:16px; text-align:center; font-size:12px;
+    }
+    details{
+      border:1px solid rgba(148,163,184,.2);
+      background:#0a0f1a;
+      border-radius:12px;
+      padding:10px 12px;
+    }
+    details summary{ cursor:pointer; font-weight:700 }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.3);
+      color:#dcfce7; padding:6px 10px; border-radius:999px; font-size:12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Plano de Treino – 6 Meses (30–40 min)</h1>
+    <div class="sub">Força + Corrida + Core • Progresso salvo automaticamente no seu navegador</div>
+  </header>
+
+  <div class="wrap">
+    <aside class="card panel">
+      <label for="mes">Mês</label>
+      <select id="mes"></select>
+
+      <label for="semana">Semana</label>
+      <select id="semana">
+        <option value="1">Semana 1</option>
+        <option value="2">Semana 2</option>
+        <option value="3">Semana 3</option>
+        <option value="4">Semana 4</option>
+      </select>
+
+      <label for="info">Informações do período</label>
+      <details>
+        <summary>Objetivo e Dicas</summary>
+        <div id="objetivo" style="margin-top:8px; line-height:1.6"></div>
+      </details>
+
+      <div style="margin-top:12px">
+        <div class="pill" id="meta-pill">Meta do mês carregando…</div>
+      </div>
+
+      <div style="margin-top:14px">
+        <label>Progresso do mês</label>
+        <div class="progress"><div id="barra-progresso"></div></div>
+        <div class="muted" id="progresso-texto" style="margin-top:6px"></div>
+      </div>
+
+      <div class="controls" style="margin-top:12px">
+        <button class="secondary" id="exportar">Exportar progresso</button>
+        <button class="ghost" id="importar">Importar</button>
+        <input type="file" id="arquivo" accept="application/json" style="display:none" />
+        <button class="danger" id="resetar">Zerar mês</button>
+      </div>
+    </aside>
+
+    <main class="card panel">
+      <div class="grid cols-3" id="dias"></div>
+    </main>
+  </div>
+
+  <div class="footer">Feito para treinos de 30–40 minutos. Dica: use cronômetro no celular para intervalos de 45–90s nas séries.</div>
+
+  <script>
+    // --------------------------
+    // Plano de Treino (resumo)
+    // --------------------------
+    // Estrutura: meses[mesIndex] = { nome, objetivo, meta, semanas: [ { dias: { 'Segunda': [ {tarefa, tipo, detalhe} ] ... } } ] }
+    // Os conteúdos seguem o plano acordado (30–40 min, progressivo).
+    const meses = [
+      {
+        nome: "Mês 1 – Adaptação",
+        objetivo: "Preparar articulações, tendões e sistema cardiovascular, sem sobrecarga. Aqueça 3–5min e alongue 2–5min no final.",
+        meta: "Correr 2 km contínuos • 10 flexões inclinadas • Prancha 30s",
+        semanas: Array.from({length:4}).map(() => ({
+          dias: {
+            "Segunda – Força Superior": [
+              {tarefa:"Aquecimento: polichinelos leves + mobilidade de ombros", tipo:"tempo", detalhe:"3 min"},
+              {tarefa:"Flexão inclinada", tipo:"series", detalhe:"3x8 (desc 1 min)"},
+              {tarefa:"Remada australiana", tipo:"series", detalhe:"3x6 (desc 1 min)"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x15s"},
+              {tarefa:"Abdominal supra", tipo:"series", detalhe:"3x10"},
+              {tarefa:"Alongamento peitoral/ombros", tipo:"tempo", detalhe:"2 min"}
+            ],
+            "Terça – Corrida + Mobilidade": [
+              {tarefa:"Caminhada rápida", tipo:"tempo", detalhe:"3 min"},
+              {tarefa:"Corrida leve (ritmo conversa)", tipo:"tempo", detalhe:"15 min"},
+              {tarefa:"Caminhada leve", tipo:"tempo", detalhe:"5 min"},
+              {tarefa:"Mobilidade quadril/joelho/ombro", tipo:"tempo", detalhe:"5 min"}
+            ],
+            "Quarta – Força Inferior": [
+              {tarefa:"Skipping leve + mobilidade quadril", tipo:"tempo", detalhe:"3 min"},
+              {tarefa:"Agachamento livre", tipo:"series", detalhe:"3x12"},
+              {tarefa:"Ponte de quadril", tipo:"series", detalhe:"3x12"},
+              {tarefa:"Afundo", tipo:"series", detalhe:"2x8 cada perna"},
+              {tarefa:"Prancha lateral", tipo:"tempo", detalhe:"3x10s cada lado"},
+              {tarefa:"Alongamento pernas", tipo:"tempo", detalhe:"2 min"}
+            ],
+            "Quinta – Intervalado": [
+              {tarefa:"Caminhada rápida", tipo:"tempo", detalhe:"3 min"},
+              {tarefa:"Blocos: 1min rápido + 1min caminhada (x6)", tipo:"tempo", detalhe:"12 min"},
+              {tarefa:"Caminhada leve", tipo:"tempo", detalhe:"5 min"},
+              {tarefa:"Alongamento", tipo:"tempo", detalhe:"3 min"}
+            ],
+            "Sexta – Corpo Todo": [
+              {tarefa:"Flexão inclinada", tipo:"series", detalhe:"3x8"},
+              {tarefa:"Agachamento", tipo:"series", detalhe:"3x12"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x15s"},
+              {tarefa:"Abdominal bicicleta", tipo:"series", detalhe:"3x8"},
+              {tarefa:"Alongamento geral", tipo:"tempo", detalhe:"2 min"}
+            ],
+            "Sábado – Corrida Resistência": [
+              {tarefa:"Caminhada", tipo:"tempo", detalhe:"3 min"},
+              {tarefa:"Corrida/caminhada contínua", tipo:"tempo", detalhe:"20 min"},
+              {tarefa:"Alongamento leve", tipo:"tempo", detalhe:"5 min"}
+            ]
+          }
+        }))
+      },
+      {
+        nome: "Mês 2 – Base",
+        objetivo: "Aumentar volume de repetições e distância. Mantenha intervalos de 45–90s entre séries.",
+        meta: "15 flexões • 1 barra assistida • 2,5 km contínuos",
+        semanas: Array.from({length:4}).map(() => ({
+          dias: {
+            "Segunda – Força Superior": [
+              {tarefa:"Flexão tradicional (ou joelhos)", tipo:"series", detalhe:"3x10"},
+              {tarefa:"Remada australiana", tipo:"series", detalhe:"3x8"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x20s"},
+              {tarefa:"Abdominal supra", tipo:"series", detalhe:"3x12"}
+            ],
+            "Terça – Corrida Leve": [
+              {tarefa:"Corrida leve", tipo:"tempo", detalhe:"20 min"},
+              {tarefa:"Caminhada", tipo:"tempo", detalhe:"5 min"},
+              {tarefa:"Alongamento", tipo:"tempo", detalhe:"5 min"}
+            ],
+            "Quarta – Força Inferior": [
+              {tarefa:"Agachamento", tipo:"series", detalhe:"3x15"},
+              {tarefa:"Afundo", tipo:"series", detalhe:"3x10 cada perna"},
+              {tarefa:"Prancha lateral", tipo:"tempo", detalhe:"3x15s"},
+              {tarefa:"Ponte de quadril", tipo:"series", detalhe:"3x15"}
+            ],
+            "Quinta – Intervalado": [
+              {tarefa:"Tiros: 200m rápido + 200m caminhada (x8)", tipo:"tempo", detalhe:"alternado"},
+              {tarefa:"Caminhada final", tipo:"tempo", detalhe:"5 min"}
+            ],
+            "Sexta – Corpo Todo": [
+              {tarefa:"Flexão", tipo:"series", detalhe:"3x10"},
+              {tarefa:"Agachamento", tipo:"series", detalhe:"3x15"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x20s"},
+              {tarefa:"Abdominal bicicleta", tipo:"series", detalhe:"3x10"}
+            ],
+            "Sábado – Resistência": [
+              {tarefa:"Corrida contínua", tipo:"tempo", detalhe:"25 min"},
+              {tarefa:"Alongamento", tipo:"tempo", detalhe:"5 min"}
+            ]
+          }
+        }))
+      },
+      {
+        nome: "Mês 3 – Intensificação",
+        objetivo: "Aumentar intensidade, introduzir saltos e fortalecer core.",
+        meta: "20 flexões • 2 barras assistidas • 3 km contínuos",
+        semanas: Array.from({length:4}).map(() => ({
+          dias: {
+            "Segunda – Força Superior": [
+              {tarefa:"Flexão", tipo:"series", detalhe:"4x12"},
+              {tarefa:"Remada australiana", tipo:"series", detalhe:"3x10"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x30s"},
+              {tarefa:"Abdominal bicicleta", tipo:"series", detalhe:"3x15"}
+            ],
+            "Terça – Corrida Leve": [
+              {tarefa:"Corrida leve", tipo:"tempo", detalhe:"25 min"},
+              {tarefa:"Caminhada", tipo:"tempo", detalhe:"5 min"}
+            ],
+            "Quarta – Força Inferior": [
+              {tarefa:"Agachamento com salto", tipo:"series", detalhe:"3x10"},
+              {tarefa:"Afundo", tipo:"series", detalhe:"3x12"},
+              {tarefa:"Prancha lateral", tipo:"tempo", detalhe:"3x20s"}
+            ],
+            "Quinta – Intervalado": [
+              {tarefa:"Tiros: 200m rápido + 200m leve (x10)", tipo:"tempo", detalhe:"alternado"}
+            ],
+            "Sexta – Corpo Todo": [
+              {tarefa:"Flexão", tipo:"series", detalhe:"4x12"},
+              {tarefa:"Ponte de quadril", tipo:"series", detalhe:"3x15"},
+              {tarefa:"Abdominal canivete", tipo:"series", detalhe:"3x10"}
+            ],
+            "Sábado – Resistência": [
+              {tarefa:"Corrida contínua", tipo:"tempo", detalhe:"30 min"}
+            ]
+          }
+        }))
+      },
+      {
+        nome: "Mês 4 – Potência e Resistência",
+        objetivo: "Trabalhar potência (saltos, variações de flexão) e aumentar volume de corrida.",
+        meta: "25 flexões • 2 barras completas • 4 km contínuos",
+        semanas: Array.from({length:4}).map(() => ({
+          dias: {
+            "Segunda – Força Superior": [
+              {tarefa:"Flexão diamante", tipo:"series", detalhe:"3x10"},
+              {tarefa:"Remada australiana", tipo:"series", detalhe:"4x8"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x30s"},
+              {tarefa:"Abdominal infra", tipo:"series", detalhe:"3x12"}
+            ],
+            "Terça – Corrida Leve": [
+              {tarefa:"Corrida leve", tipo:"tempo", detalhe:"30 min"}
+            ],
+            "Quarta – Força Inferior": [
+              {tarefa:"Agachamento salto", tipo:"series", detalhe:"4x10"},
+              {tarefa:"Afundo salto", tipo:"series", detalhe:"3x8"},
+              {tarefa:"Prancha lateral", tipo:"tempo", detalhe:"3x25s"}
+            ],
+            "Quinta – Intervalado": [
+              {tarefa:"Tiros: 400m forte + 400m leve (x6)", tipo:"tempo", detalhe:"alternado"}
+            ],
+            "Sexta – Corpo Todo": [
+              {tarefa:"Flexão", tipo:"series", detalhe:"4x12"},
+              {tarefa:"Afundo", tipo:"series", detalhe:"3x12"},
+              {tarefa:"Abdominal canivete", tipo:"series", detalhe:"3x12"}
+            ],
+            "Sábado – Resistência": [
+              {tarefa:"Corrida contínua", tipo:"tempo", detalhe:"35 min"}
+            ]
+          }
+        }))
+      },
+      {
+        nome: "Mês 5 – Performance",
+        objetivo: "Consolidar força relativa (barras e flexões), resistência e core.",
+        meta: "3 barras • 28 flexões • 5 km contínuos",
+        semanas: Array.from({length:4}).map(() => ({
+          dias: {
+            "Segunda – Força Superior": [
+              {tarefa:"Flexão explosiva", tipo:"series", detalhe:"4x8"},
+              {tarefa:"Barra (ou negativa lenta)", tipo:"series", detalhe:"3x2"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x45s"},
+              {tarefa:"Abdominal supra", tipo:"series", detalhe:"3x15"}
+            ],
+            "Terça – Corrida Leve": [
+              {tarefa:"Corrida leve", tipo:"tempo", detalhe:"35 min"}
+            ],
+            "Quarta – Força Inferior": [
+              {tarefa:"Agachamento pistol assistido", tipo:"series", detalhe:"3x6 cada perna"},
+              {tarefa:"Afundo salto", tipo:"series", detalhe:"3x10"},
+              {tarefa:"Prancha lateral", tipo:"tempo", detalhe:"3x30s"}
+            ],
+            "Quinta – Intervalado": [
+              {tarefa:"Tiros: 400m forte + 400m leve (x8)", tipo:"tempo", detalhe:"alternado"}
+            ],
+            "Sexta – Corpo Todo": [
+              {tarefa:"Flexão", tipo:"series", detalhe:"4x15"},
+              {tarefa:"Barra", tipo:"series", detalhe:"3x2–3"},
+              {tarefa:"Abdominal bicicleta", tipo:"series", detalhe:"3x15"}
+            ],
+            "Sábado – Resistência": [
+              {tarefa:"Corrida contínua", tipo:"tempo", detalhe:"40 min"}
+            ]
+          }
+        }))
+      },
+      {
+        nome: "Mês 6 – Meta Final",
+        objetivo: "Ajuste fino para bater metas: 30 flexões, 3 barras, 30 abdominais e 2.400 m em 12min.",
+        meta: "Teste Cooper + manutenção de volume",
+        semanas: Array.from({length:4}).map(() => ({
+          dias: {
+            "Segunda – Força Superior": [
+              {tarefa:"Flexão tradicional", tipo:"series", detalhe:"3x15 (meta: 30 seguidas)"},
+              {tarefa:"Barra", tipo:"series", detalhe:"4x3"},
+              {tarefa:"Prancha", tipo:"tempo", detalhe:"3x60s"},
+              {tarefa:"Abdominal supra", tipo:"series", detalhe:"3x30"}
+            ],
+            "Terça – Corrida Leve": [
+              {tarefa:"Corrida leve", tipo:"tempo", detalhe:"20 min"},
+              {tarefa:"Alongamento", tipo:"tempo", detalhe:"5 min"}
+            ],
+            "Quarta – Força Inferior": [
+              {tarefa:"Agachamento salto", tipo:"series", detalhe:"4x12"},
+              {tarefa:"Afundo salto", tipo:"series", detalhe:"4x12"},
+              {tarefa:"Prancha lateral", tipo:"tempo", detalhe:"3x35s"}
+            ],
+            "Quinta – Simulação": [
+              {tarefa:"Teste Cooper", tipo:"tempo", detalhe:"12 min – máxima distância"}
+            ],
+            "Sexta – Corpo Todo": [
+              {tarefa:"Flexão", tipo:"series", detalhe:"3x15"},
+              {tarefa:"Barra", tipo:"series", detalhe:"4x3"},
+              {tarefa:"Abdominal canivete", tipo:"series", detalhe:"3x15"}
+            ],
+            "Sábado – Manutenção": [
+              {tarefa:"Corrida leve", tipo:"tempo", detalhe:"30 min"},
+              {tarefa:"Sprints", tipo:"series", detalhe:"5x50m"}
+            ]
+          }
+        }))
+      }
+    ];
+
+    // --------------------------
+    // Helpers de storage
+    // --------------------------
+    const KEY = "treino6m_v1";
+    const loadState = () => JSON.parse(localStorage.getItem(KEY) || "{}");
+    const saveState = (s) => localStorage.setItem(KEY, JSON.stringify(s));
+    let state = loadState();
+    if(!state.mes){ state = { mes:0, semana:1, checks:{}, notes:{} }; saveState(state); }
+
+    // --------------------------
+    // UI Elements
+    // --------------------------
+    const selMes = document.getElementById("mes");
+    const selSem = document.getElementById("semana");
+    const diasEl = document.getElementById("dias");
+    const objetivoEl = document.getElementById("objetivo");
+    const metaPill = document.getElementById("meta-pill");
+    const barraProg = document.getElementById("barra-progresso");
+    const progTxt = document.getElementById("progresso-texto");
+
+    // Populate months
+    meses.forEach((m, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `${i+1}. ${m.nome}`;
+      selMes.appendChild(opt);
+    });
+
+    // Set initial selection
+    selMes.value = state.mes;
+    selSem.value = state.semana;
+
+    function keyFor(dayName, idxEx){
+      return `m${state.mes}_s${state.semana}_${dayName}_e${idxEx}`;
+    }
+    function dayDoneKey(dayName){
+      return `m${state.mes}_s${state.semana}_${dayName}_done`;
+    }
+    function noteKey(dayName){
+      return `m${state.mes}_s${state.semana}_${dayName}_note`;
+    }
+
+    function render(){
+      const mes = meses[+selMes.value];
+      const semanaIdx = +selSem.value - 1;
+      const semana = mes.semanas[semanaIdx];
+
+      objetivoEl.textContent = mes.objetivo;
+      metaPill.textContent = mes.meta;
+
+      diasEl.innerHTML = "";
+      const dias = semana.dias;
+      const nomesDias = Object.keys(dias);
+
+      let doneCount = 0;
+      let totalCount = 0;
+
+      nomesDias.forEach(dayName => {
+        const card = document.createElement("div");
+        card.className = "day";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = dayName;
+        card.appendChild(h3);
+
+        const exercises = dias[dayName];
+
+        exercises.forEach((ex, idx) => {
+          const row = document.createElement("div");
+          row.className = "exercise";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          const k = keyFor(dayName, idx);
+          cb.checked = !!state.checks[k];
+          cb.addEventListener("change", () => {
+            state.checks[k] = cb.checked;
+            saveState(state);
+            updateProgress();
+          });
+
+          const info = document.createElement("div");
+          const name = document.createElement("div");
+          name.className="name";
+          name.textContent = ex.tarefa;
+          const det = document.createElement("div");
+          det.className="muted";
+          det.textContent = ex.detalhe;
+
+          info.appendChild(name);
+          info.appendChild(det);
+
+          row.appendChild(cb);
+          row.appendChild(info);
+          card.appendChild(row);
+        });
+
+        // Day complete toggle
+        const dcWrap = document.createElement("div");
+        dcWrap.className = "day-complete";
+        const dcCb = document.createElement("input");
+        dcCb.type = "checkbox";
+        const dcKey = dayDoneKey(dayName);
+        dcCb.checked = !!state.checks[dcKey];
+        const dcLbl = document.createElement("label");
+        dcLbl.textContent = "Dia concluído";
+        dcLbl.style.cursor = "pointer";
+        dcCb.addEventListener("change", () => {
+          state.checks[dcKey] = dcCb.checked;
+          saveState(state);
+          updateProgress();
+        });
+        dcWrap.appendChild(dcCb);
+        dcWrap.appendChild(dcLbl);
+        card.appendChild(dcWrap);
+
+        // Notes
+        const notes = document.createElement("textarea");
+        notes.className = "note";
+        notes.placeholder = "Anotações do dia (tempo, repetições, como se sentiu, etc.)";
+        const nKey = noteKey(dayName);
+        notes.value = state.notes[nKey] || "";
+        notes.addEventListener("input", () => {
+          state.notes[nKey] = notes.value;
+          saveState(state);
+        });
+        card.appendChild(notes);
+
+        diasEl.appendChild(card);
+
+        // track progress
+        const dayChecks = exercises.map((_, idx) => !!state.checks[keyFor(dayName, idx)]);
+        totalCount += dayChecks.length + 1; // +1 for "dia concluído"
+        doneCount += dayChecks.filter(Boolean).length + (state.checks[dcKey] ? 1 : 0);
+      });
+
+      const pct = totalCount ? Math.round((doneCount/totalCount)*100) : 0;
+      barraProg.style.width = pct + "%";
+      progTxt.textContent = `Progresso: ${doneCount}/${totalCount} itens (${pct}%)`;
+    }
+
+    function updateProgress(){
+      // re-calc only
+      const mes = meses[+selMes.value];
+      const semanaIdx = +selSem.value - 1;
+      const semana = mes.semanas[semanaIdx];
+      const dias = semana.dias;
+      const nomesDias = Object.keys(dias);
+
+      let doneCount = 0;
+      let totalCount = 0;
+
+      nomesDias.forEach(dayName => {
+        const exercises = dias[dayName];
+        exercises.forEach((_, idx) => {
+          const k = keyFor(dayName, idx);
+          totalCount++;
+          if(state.checks[k]) doneCount++;
+        });
+        totalCount++;
+        if(state.checks[dayDoneKey(dayName)]) doneCount++;
+      });
+
+      const pct = totalCount ? Math.round((doneCount/totalCount)*100) : 0;
+      barraProg.style.width = pct + "%";
+      progTxt.textContent = `Progresso: ${doneCount}/${totalCount} itens (${pct}%)`;
+      saveState(state);
+    }
+
+    // Export/Import/Reset
+    document.getElementById("exportar").addEventListener("click", () => {
+      const data = JSON.stringify(state, null, 2);
+      const blob = new Blob([data], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "progresso_treino_6m.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById("importar").addEventListener("click", () => {
+      document.getElementById("arquivo").click();
+    });
+    document.getElementById("arquivo").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try{
+          const obj = JSON.parse(reader.result);
+          state = obj;
+          saveState(state);
+          selMes.value = state.mes ?? 0;
+          selSem.value = state.semana ?? 1;
+          render();
+          alert("Progresso importado!");
+        }catch(err){
+          alert("Arquivo inválido.");
+        }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("resetar").addEventListener("click", () => {
+      if(confirm("Tem certeza que deseja zerar os checks desta combinação de mês/semana?")){
+        const mesIdx = +selMes.value;
+        const semVal = +selSem.value;
+        const prefix = `m${mesIdx}_s${semVal}_`;
+        Object.keys(state.checks).forEach(k => {
+          if(k.startsWith(prefix)) delete state.checks[k];
+        });
+        Object.keys(state.notes).forEach(k => {
+          if(k.startsWith(prefix)) delete state.notes[k];
+        });
+        saveState(state);
+        render();
+      }
+    });
+
+    // Change handlers
+    selMes.addEventListener("change", () => {
+      state.mes = +selMes.value;
+      saveState(state);
+      render();
+    });
+    selSem.addEventListener("change", () => {
+      state.semana = +selSem.value;
+      saveState(state);
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
